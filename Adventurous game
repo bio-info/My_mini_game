@@ -1,0 +1,86 @@
+import random
+
+print("Radhe Radhe")
+name = input("Type your name: ")
+print(f"Ok {name}, to escape you must find the Golden Door. If you fail, there is no turning back...")
+
+# Game state
+flashlight_bag = False
+health = 100
+
+print("\n--- LEVEL 1 🤫 ---")
+def get_choice():
+    choice = input("Choose left (Fast/Dangerous) or right (Dark/Mysterious): ").lower().strip()
+    if choice not in ["left", "right"]:
+        print("Don't be oversmart! 😡")
+        return get_choice()
+    return choice
+
+player_choice = get_choice()
+
+if player_choice == "left":
+    print("Good choice! You've chosen a fast 😃 but dangerous 😱 path.")
+else:
+    print("You've chosen a dark and mysterious path... 🤔")
+
+print("Clever! You found a Flashlight Bag on the ground.")
+flashlight_bag = True
+
+print("\n--- LEVEL 2 😈 ---")
+while True:
+    scenario = input("The path splits! Choose river or cave: ").lower().strip()
+    
+    if scenario == "river":
+        print("You found a broken bridge.")
+        river_choice = input("Do you swim or build a raft? ").lower().strip()
+        
+        if river_choice == "swim":
+            flashlight_bag = False
+            print("🌊 The current was strong! You survived, but you lost your flashlight bag.")
+            break
+        elif river_choice == "build a raft":
+            print("🛠️ You are safe! But you wasted a lot of time. At least you kept your bag.")
+            break
+        else:
+            print("Stop overthinking! Pick swim or raft.")
+            
+    elif scenario == "cave":
+        if flashlight_bag:
+            print("🔦 Your flashlight reveals a hidden tunnel! You bypass the danger.")
+        else:
+            print("🌑 It's too dark. You tripped and lost 20 health.")
+            health -= 20
+        break
+    else:
+        print("That's not an option 😡, traveler!")
+
+print(f"\nEnd of Level 2. Status: Health {health}, Flashlight: {flashlight_bag}")
+print("Congratulations! You have successfully cleared LEVEL 2 and got an ancient key.")
+
+# Level 3 & 4
+print("\n--- LEVEL 3 😈 ---")
+key = True  # In your logic, the key is found after Level 2
+if key:
+    print("The silver door opens! 🥳🥳")
+else:
+    print("You don't have the key. Game Over.")
+    exit()
+
+print("\n--- LEVEL 4 😈 ---")
+# Fixed the input syntax and used \n for new lines
+prompt = (f"Radhe Radhe {name}, if you want to open the golden door, you must answer one question:\n"
+          "I have keys but no locks, I have space but no room, you can enter but never leave. Who am I?\n"
+          "a) keyboard\n"
+          "b) mobile\n"
+          "c) laptop\n"
+          "Your answer: ")
+
+answer = input(prompt).lower().strip()
+
+if answer == "keyboard" or answer == "a":
+    print("\nThe golden door opened! 🥳🥳🥳")
+    print("You played well 👏!!")
+    print("Radhe Radhe, Jay Shree Krishna 🙏🙏😊")
+else:
+    print("\nWrong answer! The door remains locked forever. 🌑")
+    
